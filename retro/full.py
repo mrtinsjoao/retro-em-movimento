@@ -1,4 +1,4 @@
-"""The 'tela' layout: a map that fills the screen and a vehicle that travels along the route."""
+"""The 'full' layout: a map that fills the screen and a vehicle that travels along the route."""
 import math
 
 import numpy as np
@@ -27,7 +27,7 @@ class FullPainter(Painter):
             self.c.rotate(heading)
         self.c.scale(1.65, 1.65)
         self.c.translate(-12, -12)
-        self.c.drawPath(self.icons[mode], paint((255, 255, 255) if self.scene.theme == "papel" else self.theme["sea"], alpha))
+        self.c.drawPath(self.icons[mode], paint((255, 255, 255) if self.scene.theme == "paper" else self.theme["sea"], alpha))
         self.c.restore()
 
     def _year(self, t, month, color):

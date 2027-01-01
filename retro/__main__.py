@@ -7,13 +7,14 @@ from datetime import date
 from pathlib import Path
 
 from .geo import World
+from .scene import INTRO, LAYOUTS, OUTRO, plan
 from .texts import TEXTS, number
 from .themes import THEMES
 from .timeline import TimelineError, load
 
 ROOT = Path(__file__).resolve().parent.parent
-MODES = {"plane": "avião / plane", "car": "carro / car", "ship": "navio / ship", "train": "trem / train", "bus": "ônibus / bus",
-         "bike": "bicicleta / bike", "motorcycle": "moto / motorcycle", "walk": "a pé / on foot"}
+MODES = {"plane": "plane / avião", "car": "car / carro", "ship": "ship / navio", "train": "train / trem", "bus": "bus / ônibus",
+         "bike": "bike / bicicleta", "motorcycle": "motorcycle / moto", "walk": "on foot / a pé"}
 
 
 def options():
@@ -22,9 +23,9 @@ def options():
     p.add_argument("--year", type=int, help="year of the video (default: the latest year in the file)")
     p.add_argument("--from", dest="first", type=date.fromisoformat, metavar="YYYY-MM-DD", help="first day, instead of --year")
     p.add_argument("--to", dest="last", type=date.fromisoformat, metavar="YYYY-MM-DD", help="last day, instead of --year")
-    p.add_argument("--lang", choices=sorted(TEXTS), default="pt", help="language of the video")
-    p.add_argument("--layout", choices=["painel", "tela"], default="painel", help="painel: map in a panel (default); tela: full-screen map")
-    p.add_argument("--theme", choices=sorted(THEMES), help="colours (default: classico for painel, noite for tela)")
+    p.add_argument("--lang", choices=sorted(TEXTS), default="en", help="language of the video (default: en)")
+    p.add_argument("--layout", choices=sorted(LAYOUTS), default="panel", help="panel: map in a panel (default); full: full-screen map")
+    p.add_argument("--theme", choices=sorted(THEMES), help="colours (default: classic for panel, night for full)")
     p.add_argument("--title", help="text at the top")
     p.add_argument("--duration", type=float, default=59.5, help="maximum length in seconds (default 59.5, one story)")
     p.add_argument("--hide", action="append", default=[], metavar="CITY", help="do not write this place name (repeatable)")
@@ -85,14 +86,14 @@ def period(args, timeline):
 def summary(story, world, lang):
     name = lambda c: world.countries[c][lang]  # noqa: E731
     print(f"\n{story.first} → {story.last}")
-    print(f"  Total: {number(story.km, lang)} km   voos / flights: {story.flights}")
+    print(f"  Total: {number(story.km, lang)} km   flights / voos: {story.flights}")
     for mode, km in sorted(story.by_mode.items(), key=lambda x: -x[1]):
         if km >= 1:
             print(f"    {MODES[mode]}: {number(km, lang)} km")
-    print(f"  Países / countries ({len(story.countries)}): {', '.join(map(name, story.countries)) or '-'}")
+    print(f"  Countries / países ({len(story.countries)}): {', '.join(map(name, story.countries)) or '-'}")
     if story.connections:
-        print(f"  Só conexão ou passagem rápida, fora da conta / brief stops, not counted: {', '.join(map(name, story.connections))}")
-    print(f"  Lugares escritos no mapa / places named ({len(story.labels)}): {', '.join(x.name for x in story.labels) or '-'}\n")
+        print(f"  Brief stops, not counted / só conexão ou passagem rápida, fora da conta: {', '.join(map(name, story.connections))}")
+    print(f"  Places named on the map / lugares escritos no mapa ({len(story.labels)}): {', '.join(x.name for x in story.labels) or '-'}\n")
 
 
 def run(args):
@@ -116,7 +117,6 @@ def run(args):
             raise
         raise TimelineError(f"A system library is missing ({error}). On Ubuntu, Debian or WSL run: sudo apt install libegl1 libgl1 / "
                             "Falta uma biblioteca do sistema. No Ubuntu, Debian ou WSL rode: sudo apt install libegl1 libgl1") from None
-    from .scene import INTRO, LAYOUTS, OUTRO, plan
     if args.duration < INTRO + OUTRO + 8:
         raise TimelineError("--duration must be at least 15 seconds. / --duration precisa ter pelo menos 15 segundos.")
     whole = (first.month, first.day, last.month, last.day) == (1, 1, 12, 31) and first.year == last.year
@@ -132,11 +132,11 @@ def run(args):
         print(target)
         return
     began = time.time()
-    print(f"Desenhando / drawing {scene.frames} frames ({scene.frames / 30:.0f} s)...", flush=True)
+    print(f"Drawing / desenhando {scene.frames} frames ({scene.frames / 30:.0f} s)...", flush=True)
     video, image = base.with_name(base.name + ".mp4"), base.with_name(base.name + ".png")
     save_video(scene, video, args.workers, lambda text: print(text, flush=True))
     save_frame(scene, scene.frames - 1, image)
-    print(f"Pronto / done ({time.time() - began:.0f} s):\n  {video}\n  {image}")
+    print(f"Done / pronto ({time.time() - began:.0f} s):\n  {video}\n  {image}")
 
 
 def main():

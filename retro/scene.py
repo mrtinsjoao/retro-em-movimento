@@ -31,8 +31,8 @@ class Layout:
 END_NAMES = 14  # the closing map names the most important places that fit
 
 LAYOUTS = {
-    "painel": Layout((540, 880), (430, 543), (58, 270, 1022, 1490), 1190, (420, 400), 160, "Inter", 25, 23, "classico", "panel"),
-    "tela": Layout((540, 950), (400, 470), (24, 360, 1056, 1530), 1240, (450, 340), 170, "Barlow", 31, 26, "noite", "title"),
+    "panel": Layout((540, 880), (430, 543), (58, 270, 1022, 1490), 1190, (420, 400), 160, "Inter", 25, 23, "classic", "panel"),
+    "full": Layout((540, 950), (400, 470), (24, 360, 1056, 1530), 1240, (450, 340), 170, "Barlow", 31, 26, "night", "title"),
 }
 
 

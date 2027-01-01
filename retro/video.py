@@ -17,7 +17,7 @@ _painter = None
 
 
 def painter(scene):
-    return {"painel": PanelPainter, "tela": FullPainter}[scene.layout](scene)
+    return {"panel": PanelPainter, "full": FullPainter}[scene.layout](scene)
 
 
 def _ready(scene):

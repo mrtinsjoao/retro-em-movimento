@@ -1,65 +1,52 @@
 # Retro em movimento
 
-**Transforme a Linha do Tempo do Google Maps em um vídeo do seu ano.** Mapa animado, quilômetros rodados, voos, países e cidades, no formato vertical dos stories.
+**Turn your Google Maps Timeline into a video of your year.** An animated map with distance, flights, countries and cities, in the vertical format used by stories. The name is Portuguese for "recap in motion".
 
-[English version](README.en.md)
+[Guia completo em português](README.pt-BR.md)
 
 <p align="center">
-  <img src="docs/demo.gif" width="270" alt="Trecho do vídeo: a rota é desenhada no mapa enquanto o contador de quilômetros sobe">
+  <img src="docs/demo.gif" width="270" alt="The route is drawn on the map while the kilometre counter goes up">
   &nbsp;&nbsp;
-  <img src="docs/final.png" width="270" alt="Quadro final com o mapa do ano inteiro, voos, países e voltas na Terra">
+  <img src="docs/final.png" width="270" alt="Closing frame with the map of the whole year, flights, countries and laps of the Earth">
 </p>
 
-<p align="center"><em>A pessoa do exemplo não existe: as viagens são inventadas.</em></p>
+<p align="center"><em>The traveller in the example does not exist: the trips are invented.</em></p>
 
-- **Tudo roda no seu computador.** O programa não envia sua localização para lugar nenhum.
-- **Não precisa programar.** Abra a pasta no Claude Code, no Antigravity ou em outro agente e peça o vídeo.
-- **Sai pronto para postar:** um `.mp4` de até 60 segundos e uma imagem `.png` com o resumo.
+- **Everything runs on your computer.** The program does not send your location anywhere.
+- **No coding needed.** Open the folder in Claude Code, Antigravity or another agent and ask for the video.
+- **Ready to post:** an `.mp4` of up to 60 seconds and a `.png` with the closing summary.
 
-## Passo 1: exporte sua Linha do Tempo
+## Step 1: export your Timeline
 
-A exportação é feita **pelo celular**. O Google guarda a Linha do Tempo no próprio aparelho, e ela [não fica disponível no Maps do computador](https://support.google.com/maps/answer/6258979?hl=pt-BR).
+Export **from your phone**. Google keeps the Timeline on the device, and it is [not available in Maps on a computer](https://support.google.com/maps/answer/6258979?hl=en).
 
-**No Android**
-1. Abra as **Configurações** do celular (não as do Maps).
-2. Toque em **Local** → **Serviços de localização** → **Linha do Tempo**.
-3. Toque em **Exportar dados da Linha do Tempo** → **Continuar**.
-4. Escolha onde guardar e toque em **Salvar**.
+- **Android:** phone **Settings** (not the ones in Maps) → **Location** → **Location services** → **Timeline** → **Export Timeline data** → **Continue** → **Save**.
+- **iPhone:** Google Maps → profile picture → **Settings** → **Location & Privacy** (or **Personal content**) → **Export Timeline data** → **Save to Files**.
 
-**No iPhone**
-1. Abra o **Google Maps** e toque na sua foto de perfil.
-2. Toque em **Configurações** → **Conteúdo pessoal**. Em algumas versões, a opção está em **Localização e privacidade**.
-3. Toque em **Exportar dados da Linha do Tempo**.
-4. Toque em **Salvar em Arquivos**, escolha a pasta e confirme.
+Menu names change now and then; if you get lost, see [Google's help page](https://support.google.com/maps/answer/6258979?hl=en).
 
-Os nomes dos menus mudam de vez em quando. Se não encontrar, veja a [ajuda oficial do Google](https://support.google.com/maps/answer/6258979?hl=pt-BR).
+**Move the file to your computer** by cable, AirDrop, or your own Google Drive or iCloud. It is a `.json` that shows where you live and where you have been: **do not send it to groups or publish it**.
 
-**Leve o arquivo para o computador** por cabo, AirDrop ou pelo seu próprio Google Drive ou iCloud. Ele é um `.json` e mostra onde você mora e por onde andou: **não mande em grupos nem publique**.
+If your Timeline is empty, it was probably never turned on: it is off by default and cannot rebuild the past. If you changed phones and had a backup, open **Your Timeline** in Google Maps and tap the cloud icon to restore it.
 
-<details>
-<summary>Minha Linha do Tempo está vazia</summary>
+## Step 2: make the video
 
-Ela vem desligada de fábrica e só registra depois que você ativa. Se você trocou de celular e fazia backup, dá para recuperar: no Google Maps, abra **Sua linha do tempo** e toque no ícone de nuvem. Sem registro e sem backup, não há como reconstruir o passado, mas você pode ativar agora e fazer o vídeo no ano que vem.
-</details>
+### With Claude Code, Antigravity or another agent (recommended)
 
-## Passo 2: gere o vídeo
+1. Download this repository: green **Code** button → **Download ZIP**, and unzip it. Or clone it with git.
+2. Put your `.json` inside the **`data`** folder.
+3. Open the folder in the agent and ask:
 
-### Com o Claude Code, o Antigravity ou outro agente (recomendado)
+> Make my 2026 recap from the file in data/. Follow AGENTS.md.
 
-1. Baixe este repositório: botão verde **Code** → **Download ZIP**, e descompacte. Se usa git, clone.
-2. Coloque o seu `.json` dentro da pasta **`data`**.
-3. Abra a pasta no agente e peça:
+In Claude Code you can also type `/retro`. The agent installs what is missing, shows you a summary to check, asks whether to change anything and makes the video.
 
-> Gere a minha retrospectiva de 2026 com o arquivo que está em data/. Siga o AGENTS.md.
+### From the terminal
 
-No Claude Code, também funciona digitar `/retro`. O agente instala o que falta, mostra um resumo para você conferir, pergunta se quer mudar algo e gera o vídeo.
-
-### Pelo terminal
-
-Precisa do [Python](https://www.python.org/downloads/) 3.10 ou mais novo.
+Needs [Python](https://www.python.org/downloads/) 3.10 or newer.
 
 ```bash
-# Mac e Linux
+# macOS and Linux
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m retro --year 2026
@@ -72,64 +59,64 @@ py -m venv .venv
 .venv\Scripts\python -m retro --year 2026
 ```
 
-O vídeo e a imagem aparecem na pasta `output`. Quer ver como fica antes de exportar seus dados? Use `--demo`.
+The video and the picture are saved in `output`. To see the result before exporting your data, use `--demo`.
 
-## Passo 3: deixe do seu jeito
+## Step 3: make it yours
 
-Peça ao agente com suas palavras ("usa o tema claro", "tira o nome da cidade X") ou use as opções:
+Ask the agent in your own words ("use the light theme", "remove the name of city X") or use the options:
 
-| Opção | O que faz | Exemplo |
+| Option | What it does | Example |
 |---|---|---|
-| `--year` | Escolhe o ano. Sem isso, usa o mais recente do arquivo | `--year 2024` |
-| `--from` e `--to` | Um período qualquer, como uma viagem | `--from 2026-07-01 --to 2026-07-20` |
-| `--layout` | `painel` (padrão), com o mapa em um quadro, ou `tela`, com o mapa na tela toda | `--layout tela` |
-| `--theme` | Cores: `classico`, `noite`, `papel` ou `aurora` | `--theme papel` |
-| `--lang` | Idioma do vídeo: `pt`, `en` ou `es` | `--lang en` |
-| `--title` | Texto do topo | `--title "volta ao mundo"` |
-| `--duration` | Duração máxima em segundos | `--duration 30` |
-| `--hide` | Não escreve o nome de um lugar | `--hide "Olinda"` |
-| `--rename` | Troca o nome de um lugar | `--rename "Vila Nova de Gaia=Porto"` |
-| `--place` | Acrescenta um lugar ao mapa | `--place "Jericoacoara=-2.80,-40.51"` |
-| `--drop-country` | Tira um país da conta | `--drop-country "Panamá"` |
-| `--summary` | Só mostra os números, sem gerar vídeo | |
-| `--preview` | Gera só um quadro, no segundo escolhido | `--preview 20` |
+| `--year` | The year. Without it, the latest in the file | `--year 2024` |
+| `--from` and `--to` | Any period, such as one trip | `--from 2026-07-01 --to 2026-07-20` |
+| `--layout` | `panel` (default), with the map in a frame, or `full`, with a full-screen map | `--layout full` |
+| `--theme` | Colours: `classic`, `night`, `paper` or `aurora` | `--theme paper` |
+| `--lang` | Language of the video: `en` (default), `pt` or `es` | `--lang es` |
+| `--title` | Text at the top | `--title "around the world"` |
+| `--duration` | Maximum length in seconds | `--duration 30` |
+| `--hide` | Does not write the name of a place | `--hide "Olinda"` |
+| `--rename` | Changes the name of a place | `--rename "Vila Nova de Gaia=Porto"` |
+| `--place` | Adds a place to the map | `--place "Jericoacoara=-2.80,-40.51"` |
+| `--drop-country` | Leaves a country out of the count | `--drop-country "Panama"` |
+| `--summary` | Only shows the numbers, without a video | |
+| `--preview` | Draws a single frame, at the chosen second | `--preview 20` |
 
-<p align="center"><img src="docs/themes.png" width="720" alt="Painel nos temas clássico, papel e aurora, e a versão em tela cheia no tema noite"></p>
+<p align="center"><img src="docs/themes.png" width="720" alt="Panel layout in the classic, paper and aurora themes, and the full layout in the night theme"></p>
 
-O vídeo sai sem som, para você escolher a música no Instagram, TikTok ou LinkedIn.
+The video has no sound, so you can pick the music on Instagram, TikTok or LinkedIn.
 
-## Privacidade
+## Privacy
 
-- **Sua casa não aparece.** Casa, trabalho e todo lugar com estadia longa são desenhados no centro da cidade, não no endereço. O mapa nunca aproxima a ponto de mostrar ruas.
-- **Seu arquivo não vai para o GitHub por engano.** O `.gitignore` bloqueia a pasta `data` e qualquer `.json`.
-- **Atenção ao usar um agente de IA:** o que o agente lê vai para a empresa dele. Este projeto orienta o agente a nunca abrir o seu arquivo e a ler só o resumo, que tem cidades, países, datas do período e totais. Se nem isso você quer compartilhar, use o terminal.
-- **O vídeo conta onde você esteve e quando.** Confira antes de postar e use `--hide` no que preferir guardar. O `--hide` tira o nome, mas a rota continua no mapa.
+- **Your home does not appear.** Home, work and every long stay are drawn at the city centre, never at the address, and the map never gets close enough to show streets.
+- **Your file is not committed by accident.** `.gitignore` blocks the `data` folder and every `.json`.
+- **If you use an AI agent, whatever it reads goes to its provider.** This project tells the agent never to open your file and to read only the summary: cities, countries, period and totals. If you would rather not share even that, use the terminal.
+- **The video tells where you were and when.** Watch it before posting and use `--hide` where needed. It removes the name, but the route stays on the map.
 
-## De onde vêm os números
+## Where the numbers come from
 
-As distâncias são aproximadas.
+Distances are approximate.
 
-- **Estrada:** soma dos pontos de GPS. O Google às vezes registra só um pedaço das viagens longas de carro, então o total pode ser maior que o dele.
-- **Voos:** linha direta entre os aeroportos. Voos que o Google não reconheceu são deduzidos pela distância e pela velocidade.
-- **Países:** entram os que tiveram pelo menos 2 horas fora de uma conexão. Os demais aparecem no resumo como passagem rápida.
-- **Cidades:** a cidade conhecida mais próxima. Lugares pequenos podem ficar sem nome; use `--place`.
+- **Roads:** the sum of the GPS points. Google sometimes records only part of a long drive, so the total can be higher than Google's.
+- **Flights:** the shortest line between the airports. Flights Google did not recognise are inferred from distance and speed.
+- **Countries:** those with at least 2 hours outside a connection. The others are listed in the summary as brief stops.
+- **Cities:** the nearest known city. Small places may have no name; use `--place`.
 
-## Problemas comuns
+## Common problems
 
-| Mensagem ou sintoma | O que fazer |
+| Message or symptom | What to do |
 |---|---|
-| "Este é um arquivo antigo do Google Takeout" | Exporte de novo pelo celular, como no passo 1 |
-| "A exportação pode estar incompleta" | Exporte de novo e espere o aviso de conclusão antes de copiar |
-| O computador trava ou falta memória | Use `--workers 2` |
-| "Falta uma biblioteca do sistema" (servidor Linux ou WSL) | Rode `sudo apt install libegl1 libgl1` |
-| A instalação falha em um Mac com chip Intel | A biblioteca gráfica não tem versão recente para esses Macs; use outro computador |
+| "This is an old Google Takeout file" | Export again from the phone, as in step 1 |
+| "…the export may be incomplete" | Export again and wait for it to finish before copying |
+| The computer freezes or runs out of memory | Use `--workers 2` |
+| "A system library is missing" (Linux server or WSL) | Run `sudo apt install libegl1 libgl1` |
+| Installation fails on a Mac with an Intel chip | The graphics library has no recent version for those Macs; use another computer |
 
-## Contribuir
+## Contributing
 
-Ideias, correções e temas novos são bem-vindos. Um tema é um bloco de cores em [`retro/themes.py`](retro/themes.py). Para rodar os testes: `pip install pytest` e `python -m pytest`. **Nunca anexe sua Linha do Tempo em uma issue**; reproduza com `--demo`.
+Ideas, fixes and new themes are welcome. A theme is a block of colours in [`retro/themes.py`](retro/themes.py). To run the tests: `pip install pytest` and `python -m pytest`. **Never attach your Timeline to an issue**; reproduce the problem with `--demo`.
 
-## Licença e créditos
+## Licence and credits
 
-Código sob licença [MIT](LICENSE): use, mude e compartilhe. Mapa: [Natural Earth](https://www.naturalearthdata.com/) (domínio público). Fontes: [Inter](https://github.com/rsms/inter) e [Barlow](https://github.com/jpt/barlow) (SIL OFL). Ícones: [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
+Code under the [MIT licence](LICENSE): use it, change it, share it. Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Fonts: [Inter](https://github.com/rsms/inter) and [Barlow](https://github.com/jpt/barlow) (SIL OFL). Icons: [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
 
-Projeto independente, sem vínculo com o Google.
+Independent project, not affiliated with Google.

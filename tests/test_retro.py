@@ -156,9 +156,9 @@ def test_empty_year_says_what_the_file_covers(tmp_path, world):
         story_from(tmp_path, world, demo.timeline(), (date(2011, 1, 1), date(2011, 12, 31)))
 
 
-@pytest.mark.parametrize("layout", ["painel", "tela"])
+@pytest.mark.parametrize("layout", ["panel", "full"])
 def test_plan_fits_one_story_and_never_zooms_in_on_streets(story, layout):
-    plan = scene.plan(story, "pt", layout, "noite", "x", 59.5, lambda text: 15 * len(text))
+    plan = scene.plan(story, "pt", layout, "night", "x", 59.5, lambda text: 15 * len(text))
     assert plan.frames / scene.FPS <= 59.5
     from retro.geo import km_per_unit
     views = [np.exp(w) * km_per_unit(y) for _, y, w in plan.camera]
@@ -176,7 +176,7 @@ def test_languages_are_complete():
     assert plural("laps", 1.7, "pt") == "volta na Terra" and plural("laps", 1.7, "en") == "laps of the Earth"
 
 
-@pytest.mark.parametrize("layout", ["painel", "tela"])
+@pytest.mark.parametrize("layout", ["panel", "full"])
 def test_command_line_draws_a_frame(tmp_path, layout):
     out = subprocess.run([sys.executable, "-m", "retro", "--demo", "--preview", "5", "--layout", layout, "--output", str(tmp_path)],
                          cwd=ROOT, capture_output=True, text=True, encoding="utf-8")

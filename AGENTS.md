@@ -11,14 +11,14 @@ This project turns a person's Google Maps Timeline export into a vertical recap 
 
 ## Make the video
 
-1. **Do not look inside `data/`.** The program finds the `.json` there by itself and says so when it is missing or when there is more than one. If it is missing, explain how to export it using step 1 of `README.md` (phone only, there is no export on a computer) and wait.
+1. **Do not look inside `data/`.** The program finds the `.json` there by itself and says so when it is missing or when there is more than one. If it is missing, explain how to export it using step 1 of `README.md` (`README.pt-BR.md` in Portuguese; phone only, there is no export on a computer) and wait.
 2. **Install**, only if `.venv` does not exist. Needs Python 3.10 or newer.
    - macOS and Linux: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
    - Windows: `py -m venv .venv` and then `.venv\Scripts\pip install -r requirements.txt`
    - Below, `PY` means `.venv/bin/python` (or `.venv\Scripts\python` on Windows).
 3. **Check the numbers first:** `PY -m retro --year 2026 --summary`. Use the year they asked for; without `--year` it is the latest in the file.
-4. **Show the summary and ask once** whether anything should change: a country that was only a connection, a place to hide or rename, the layout (`painel`, `tela`), the theme (`classico`, `noite`, `papel`, `aurora`), the title, the language. Mention that the video reveals where they were and when.
-5. **Draw it:** `PY -m retro --year 2026 [options]`. It takes a few minutes, so run it in the background if you can. On low memory add `--workers 2`.
+4. **Show the summary and ask once** whether anything should change: a country that was only a connection, a place to hide or rename, the layout (`panel`, `full`), the theme (`classic`, `night`, `paper`, `aurora`), the title, the language. Mention that the video reveals where they were and when.
+5. **Draw it:** `PY -m retro --year 2026 --lang en [options]`. Always pass `--lang` with the person's language (`en`, `pt` or `es`), here and in the summary. It takes a few minutes, so run it in the background if you can. On low memory add `--workers 2`.
 6. **Deliver:** give the full paths of the `.mp4` and the `.png` in `output/`. The video has no sound on purpose; music is added in the app where it is posted. Offer changes.
 
 Run `PY -m retro --help` for all options. `--preview 20` draws only the frame at second 20, useful to try a theme quickly.

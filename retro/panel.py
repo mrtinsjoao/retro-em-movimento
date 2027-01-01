@@ -1,4 +1,4 @@
-"""The 'painel' layout: the map inside a rounded panel, with the counter, the transport and the months below."""
+"""The 'panel' layout: the map inside a rounded panel, with the counter, the transport and the months below."""
 import skia
 
 from .draw import Painter, font, paint
