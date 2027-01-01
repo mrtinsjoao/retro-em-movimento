@@ -1,3 +1,4 @@
+import os
 import json
 import subprocess
 import sys
@@ -205,3 +206,10 @@ def test_place_names_never_point_at_a_home_far_from_cities(tmp_path, world):
     spots = [x.at for x in story.labels] + [p for b in story.blocks for p in b.points]
     assert "Bahamas" in {x.name for x in story.labels}
     assert all(distance_km(p, home) > .5 for p in spots)
+
+
+def test_missing_system_library_is_explained(tmp_path):
+    (tmp_path / "skia.py").write_text('raise ImportError("libEGL.so.1: cannot open shared object file")')
+    out = subprocess.run([sys.executable, "-m", "retro", "--demo", "--preview", "5", "--output", str(tmp_path)], capture_output=True,
+                         encoding="utf-8", env={**os.environ, "PYTHONPATH": str(tmp_path)}, cwd=ROOT)
+    assert out.returncode == 1 and "apt install libegl1" in out.stderr and "Traceback" not in out.stderr

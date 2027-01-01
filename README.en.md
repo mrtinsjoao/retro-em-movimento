@@ -4,7 +4,7 @@
 
 [Versão em português](README.md)
 
-<p align="center"><img src="docs/demo.gif" width="270" alt="A plane travels across the map while the kilometre counter goes up"></p>
+<p align="center"><img src="docs/demo.gif" width="270" alt="The route is drawn on the map while the kilometre counter goes up"></p>
 
 <p align="center"><em>The traveller in the example does not exist: the trips are invented.</em></p>
 

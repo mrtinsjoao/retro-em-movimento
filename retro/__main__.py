@@ -109,7 +109,13 @@ def run(args):
     summary(story, world, args.lang)
     if args.summary:
         return
-    from .draw import label_font
+    try:
+        from .draw import label_font
+    except ImportError as error:
+        if ".so" not in str(error):
+            raise
+        raise TimelineError(f"A system library is missing ({error}). On Ubuntu, Debian or WSL run: sudo apt install libegl1 libgl1 / "
+                            "Falta uma biblioteca do sistema. No Ubuntu, Debian ou WSL rode: sudo apt install libegl1 libgl1") from None
     from .scene import INTRO, LAYOUTS, OUTRO, plan
     if args.duration < INTRO + OUTRO + 8:
         raise TimelineError("--duration must be at least 15 seconds. / --duration precisa ter pelo menos 15 segundos.")

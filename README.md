@@ -121,6 +121,7 @@ As distâncias são aproximadas.
 | "Este é um arquivo antigo do Google Takeout" | Exporte de novo pelo celular, como no passo 1 |
 | "A exportação pode estar incompleta" | Exporte de novo e espere o aviso de conclusão antes de copiar |
 | O computador trava ou falta memória | Use `--workers 2` |
+| "Falta uma biblioteca do sistema" (servidor Linux ou WSL) | Rode `sudo apt install libegl1 libgl1` |
 | A instalação falha em um Mac com chip Intel | A biblioteca gráfica não tem versão recente para esses Macs; use outro computador |
 
 ## Contribuir
