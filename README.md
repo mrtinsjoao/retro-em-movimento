@@ -2,7 +2,7 @@
 
 **Turn your Google Maps Timeline into a video of your year.** An animated map with distance, flights, countries and cities, in the vertical format used by stories. The name is Portuguese for "recap in motion".
 
-[Guia completo em português](README.pt-BR.md)
+Created by [João Vitor Martins](https://mrtinsjoao.com) · [Guia completo em português](README.pt-BR.md)
 
 <p align="center">
   <img src="docs/demo.gif" width="270" alt="The route is drawn on the map while the kilometre counter goes up">
@@ -116,6 +116,8 @@ Distances are approximate.
 Ideas, fixes and new themes are welcome. A theme is a block of colours in [`retro/themes.py`](retro/themes.py). To run the tests: `pip install pytest` and `python -m pytest`. **Never attach your Timeline to an issue**; reproduce the problem with `--demo`.
 
 ## Licence and credits
+
+Created by [João Vitor Martins](https://mrtinsjoao.com) ([@mrtinsjoao](https://github.com/mrtinsjoao)). If you build on it, keep the copyright notice from the licence.
 
 Code under the [MIT licence](LICENSE): use it, change it, share it. Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Fonts: [Inter](https://github.com/rsms/inter) and [Barlow](https://github.com/jpt/barlow) (SIL OFL). Icons: [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
 

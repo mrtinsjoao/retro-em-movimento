@@ -2,7 +2,7 @@
 
 **Transforme a Linha do Tempo do Google Maps em um vídeo do seu ano.** Mapa animado, quilômetros rodados, voos, países e cidades, no formato vertical dos stories.
 
-[English version](README.md)
+Criado por [João Vitor Martins](https://mrtinsjoao.com) · [English version](README.md)
 
 <p align="center">
   <img src="docs/demo.pt-BR.gif" width="270" alt="Trecho do vídeo: a rota é desenhada no mapa enquanto o contador de quilômetros sobe">
@@ -129,6 +129,8 @@ As distâncias são aproximadas.
 Ideias, correções e temas novos são bem-vindos. Um tema é um bloco de cores em [`retro/themes.py`](retro/themes.py). Para rodar os testes: `pip install pytest` e `python -m pytest`. **Nunca anexe sua Linha do Tempo em uma issue**; reproduza com `--demo`.
 
 ## Licença e créditos
+
+Criado por [João Vitor Martins](https://mrtinsjoao.com) ([@mrtinsjoao](https://github.com/mrtinsjoao)). Se reutilizar o código, mantenha o aviso de autoria da licença.
 
 Código sob licença [MIT](LICENSE): use, mude e compartilhe. Mapa: [Natural Earth](https://www.naturalearthdata.com/) (domínio público). Fontes: [Inter](https://github.com/rsms/inter) e [Barlow](https://github.com/jpt/barlow) (SIL OFL). Ícones: [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
 
