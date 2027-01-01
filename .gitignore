@@ -1,0 +1,12 @@
+# Personal data: a Timeline shows where someone lives. It must never be committed.
+/data/*
+!/data/LEIA-ME.txt
+/output/
+*.json
+!/.claude/settings.json
+*.mp4
+*.zip
+
+.venv/
+__pycache__/
+.pytest_cache/
